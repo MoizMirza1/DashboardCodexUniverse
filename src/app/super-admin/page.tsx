@@ -41,7 +41,7 @@ export default function SuperAdminPage() {
   const { user } = useAuth();
   const isSuperAdmin = user?.platformRole === 'SUPER_ADMIN';
 
-  const [activeNav, setActiveNav] = useState('tenants');
+  const [activeNav, setActiveNav] = useState(isSuperAdmin ? 'overview' : 'studio');
   const [data, setData] = useState<SuperAdminData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -57,13 +57,18 @@ export default function SuperAdminPage() {
       setData(res);
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load Super Admin data');
+      setError(err instanceof Error ? err.message : 'Failed to load dashboard data');
     }
   }, []);
 
   useEffect(() => {
-    if (user) fetchOverview();
-  }, [user, fetchOverview]);
+    if (user) {
+      if (user.platformRole !== 'SUPER_ADMIN' && activeNav === 'overview') {
+        setActiveNav('studio');
+      }
+      fetchOverview();
+    }
+  }, [user, fetchOverview, activeNav]);
 
   const handleToggleStatus = async (tenantId: string, currentStatus: string) => {
     const nextStatus = currentStatus === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
@@ -99,71 +104,78 @@ export default function SuperAdminPage() {
   };
 
   const navItems: NavItem[] = [
-    { id: 'tenants', label: 'Business OS Tenants', locked: !isSuperAdmin, badge: String(data?.kpis.totalTenants ?? 0) },
-    { id: 'studio', label: 'Codex Studio Projects', badge: String(data?.kpis.studioProjectsCount ?? 0) },
-    { id: 'community', label: 'Community Governance', locked: !isSuperAdmin, badge: 'Phase 3' },
+    { id: 'overview', label: 'Overview', locked: !isSuperAdmin },
+    { id: 'tenants', label: 'Business OS Tenants', locked: !isSuperAdmin },
+    { id: 'subscriptions', label: 'Subscriptions', locked: !isSuperAdmin },
+    { id: 'studio', label: 'Codex Studio' },
+    { id: 'community', label: 'Codex Community', locked: !isSuperAdmin },
+    { id: 'team', label: 'Team & Roles', locked: !isSuperAdmin },
+    { id: 'audit', label: 'Audit Logs', locked: !isSuperAdmin },
   ];
+
+  const currentTabLabel = navItems.find((n) => n.id === activeNav)?.label || 'Overview';
 
   return (
     <ProtectedRoute dashboard="super-admin">
       <DashboardShell
         dashboard="super-admin"
-        title="Codex Universe Super Admin"
-        subtitle="Parental control plane managing Business OS tenants, subscriptions, Studio & Community."
+        title="Super Admin"
+        subtitle="Manage Codex Studio, Business OS tenants, subscriptions, and Community."
         navItems={navItems}
-        activeNav={!isSuperAdmin && activeNav === 'tenants' ? 'studio' : activeNav}
+        activeNav={activeNav}
         onSelectNav={setActiveNav}
         headerAction={
           isSuperAdmin ? (
             <button
               onClick={() => setShowModal(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#1677FF] text-[#FEFEFE] text-sm font-semibold hover:bg-[#0e63db] flex items-center gap-2 transition shadow-sm"
+              className="px-4 py-2.5 rounded-xl bg-[#1677FF] text-[#FEFEFE] text-sm font-semibold hover:bg-[#0e63db] flex items-center gap-2 transition"
             >
-              <Plus className="w-4 h-4" /> Provision Clothing Brand
+              <Plus className="w-4 h-4" /> Add Business Tenant
             </button>
           ) : null
         }
       >
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-sm">
+          <div className="mb-6 p-4 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 text-sm">
             {error}
           </div>
         )}
 
-        {/* KPI Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
-            <div className="text-sm text-[var(--text-muted)]">Active ERP Tenants</div>
-            <div className="text-3xl font-bold mt-2">{data?.kpis.activeTenants ?? '—'}</div>
+        {/* Overview Tab */}
+        {activeNav === 'overview' && isSuperAdmin && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Active Tenants</div>
+                <div className="text-3xl font-bold mt-2">{data?.kpis.activeTenants ?? 0}</div>
+              </div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Monthly Recurring Revenue</div>
+                <div className="text-3xl font-bold mt-2 text-[#1677FF]">${data?.kpis.monthlyMrrUsd ?? 0}</div>
+              </div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Studio Projects</div>
+                <div className="text-3xl font-bold mt-2">{data?.kpis.studioProjectsCount ?? 0}</div>
+              </div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Total Users</div>
+                <div className="text-3xl font-bold mt-2">{data?.kpis.totalUsers ?? 0}</div>
+              </div>
+            </div>
           </div>
-          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
-            <div className="text-sm text-[var(--text-muted)]">Monthly SaaS MRR</div>
-            <div className="text-3xl font-bold mt-2 text-[#1677FF]">${data?.kpis.monthlyMrrUsd ?? 0}</div>
-          </div>
-          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
-            <div className="text-sm text-[var(--text-muted)]">Studio Projects</div>
-            <div className="text-3xl font-bold mt-2">{data?.kpis.studioProjectsCount ?? '—'}</div>
-          </div>
-          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
-            <div className="text-sm text-[var(--text-muted)]">Total Platform Users</div>
-            <div className="text-3xl font-bold mt-2">{data?.kpis.totalUsers ?? '—'}</div>
-          </div>
-        </div>
+        )}
 
-        {/* Tenants Table */}
+        {/* Tenants Tab */}
         {activeNav === 'tenants' && isSuperAdmin && (
           <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[var(--border-main)] flex items-center justify-between">
-              <h2 className="text-base font-bold">Business OS — Clothing Brand Tenants</h2>
-              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-medium">
-                Live Neon PostgreSQL
-              </span>
+              <h2 className="text-base font-bold">Business OS Tenants</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[var(--bg-subtle)] text-[var(--text-muted)] border-b border-[var(--border-main)] text-xs uppercase tracking-wider">
                   <tr>
-                    <th className="py-4 px-6">Brand</th>
+                    <th className="py-4 px-6">Business Name</th>
                     <th className="py-4 px-6">Owner Email</th>
                     <th className="py-4 px-6">Plan</th>
                     <th className="py-4 px-6">Status</th>
@@ -176,7 +188,7 @@ export default function SuperAdminPage() {
                     return (
                       <tr key={t.id} className="hover:bg-[var(--bg-hover)] transition">
                         <td className="py-4 px-6 font-semibold">{t.name}</td>
-                        <td className="py-4 px-6 font-mono text-[var(--text-muted)] text-xs">{t.contactEmail}</td>
+                        <td className="py-4 px-6 text-[var(--text-muted)]">{t.contactEmail}</td>
                         <td className="py-4 px-6">
                           {t.subscription?.plan} (${t.subscription?.monthlyPriceUsd ?? 0}/mo)
                         </td>
@@ -208,11 +220,11 @@ export default function SuperAdminPage() {
           </div>
         )}
 
-        {/* Studio Projects */}
-        {(activeNav === 'studio' || !isSuperAdmin) && (
+        {/* Studio Tab */}
+        {activeNav === 'studio' && (
           <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[var(--border-main)]">
-              <h2 className="text-base font-bold">Codex Studio — Client Projects</h2>
+              <h2 className="text-base font-bold">Codex Studio Projects</h2>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {data?.studioProjects.map((p) => (
@@ -234,16 +246,15 @@ export default function SuperAdminPage() {
           </div>
         )}
 
-        {activeNav === 'community' && isSuperAdmin && (
-          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-2">
-            <h2 className="text-base font-bold">Codex Community Governance (Phase 3 Ready)</h2>
-            <p className="text-sm text-[var(--text-muted)]">
-              Community RBAC roles are live. Use the Dashboard Switcher in the sidebar to inspect the Community Dashboard directly.
-            </p>
+        {/* Clean Empty Shell for Other Tabs */}
+        {['subscriptions', 'community', 'team', 'audit'].includes(activeNav) && isSuperAdmin && (
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl p-12 text-center space-y-2">
+            <h2 className="text-base font-semibold">{currentTabLabel}</h2>
+            <p className="text-sm text-[var(--text-muted)]">No data available yet.</p>
           </div>
         )}
 
-        {/* Create Tenant Modal */}
+        {/* Add Business Tenant Modal */}
         {showModal && (
           <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <form
@@ -251,9 +262,9 @@ export default function SuperAdminPage() {
               className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl"
             >
               <div>
-                <h3 className="text-lg font-bold">Provision New Clothing Brand Tenant</h3>
+                <h3 className="text-lg font-bold">Add Business Tenant</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-1">
-                  Creates an isolated ERP workspace &amp; assigns TENANT_ADMIN (default password: Codex@123).
+                  Create a new Business OS workspace and assign its admin account.
                 </p>
               </div>
               <div className="space-y-3.5 text-sm">
@@ -261,7 +272,7 @@ export default function SuperAdminPage() {
                   required
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  placeholder="Brand Name (e.g., StreetVibe Apparel)"
+                  placeholder="Business Name"
                   className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF]"
                 />
                 <input
@@ -276,7 +287,7 @@ export default function SuperAdminPage() {
                   type="email"
                   value={ownerEmail}
                   onChange={(e) => setOwnerEmail(e.target.value)}
-                  placeholder="Owner Email (e.g., owner@streetvibe.com)"
+                  placeholder="Owner Email"
                   className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF]"
                 />
               </div>
@@ -293,7 +304,7 @@ export default function SuperAdminPage() {
                   disabled={creating}
                   className="px-5 py-2 rounded-xl bg-[#1677FF] text-[#FEFEFE] text-sm font-semibold hover:bg-[#0e63db]"
                 >
-                  {creating ? 'Creating...' : 'Create Workspace'}
+                  {creating ? 'Creating...' : 'Create Tenant'}
                 </button>
               </div>
             </form>

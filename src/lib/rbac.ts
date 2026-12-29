@@ -5,7 +5,6 @@ export type DashboardKey = 'super-admin' | 'erp' | 'community';
 export function canAccessDashboard(user: AuthUser | null, dashboard: DashboardKey): boolean {
   if (!user) return false;
 
-  // SUPER_ADMIN has parental governance access across all 3 dashboards
   if (user.platformRole === 'SUPER_ADMIN') return true;
 
   if (dashboard === 'super-admin') {
@@ -27,18 +26,18 @@ export function canAccessDashboard(user: AuthUser | null, dashboard: DashboardKe
 }
 
 export const ERP_MODULES = [
-  { id: 'dashboard', label: '01 · Dashboard' },
-  { id: 'products', label: '02 · Products & Variants' },
-  { id: 'inventory', label: '03 · Inventory' },
-  { id: 'orders', label: '04 · Orders' },
-  { id: 'customers', label: '05 · Customers' },
-  { id: 'suppliers', label: '06 · Suppliers' },
-  { id: 'production', label: '07 · Production & Printing' },
-  { id: 'courier', label: '08 · Courier Tracking' },
-  { id: 'cod', label: '09 · COD Reconciliation' },
-  { id: 'returns', label: '10 · Returns & Exchanges' },
-  { id: 'finance', label: '11 · Finance & Ledger' },
-  { id: 'marketing', label: '12 · Marketing Spend' },
-  { id: 'reports', label: '13 · Reports' },
-  { id: 'employees', label: '14 · Staff & RBAC' },
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'products', label: 'Products & Variants' },
+  { id: 'inventory', label: 'Inventory' },
+  { id: 'orders', label: 'Orders' },
+  { id: 'customers', label: 'Customers' },
+  { id: 'suppliers', label: 'Suppliers' },
+  { id: 'production', label: 'Production' },
+  { id: 'courier', label: 'Courier Management' },
+  { id: 'cod', label: 'COD Management' },
+  { id: 'returns', label: 'Returns & Exchanges' },
+  { id: 'finance', label: 'Finance' },
+  { id: 'marketing', label: 'Marketing' },
+  { id: 'reports', label: 'Reports' },
+  { id: 'employees', label: 'Employees' },
 ] as const;

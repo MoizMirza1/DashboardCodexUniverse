@@ -2,47 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Lock, Mail, Sparkles } from 'lucide-react';
+import { Lock, Mail, Moon, Sun } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/context/ThemeContext';
 import { ApiError } from '@/lib/api';
-
-const DUMMY_ACCOUNTS = [
-  {
-    label: 'Super Admin (Founder)',
-    email: 'superadmin@codexuniverse.com',
-    role: 'SUPER_ADMIN · All 3 Dashboards',
-  },
-  {
-    label: 'Studio Admin (Anas)',
-    email: 'anas@codexuniverse.com',
-    role: 'STUDIO_ADMIN · Studio Ops',
-  },
-  {
-    label: 'Clothing Brand Owner (Active)',
-    email: 'owner@urbanthread.com',
-    role: 'TENANT_ADMIN · UrbanThread ERP',
-  },
-  {
-    label: 'Clothing Brand Staff (Limited)',
-    email: 'staff@urbanthread.com',
-    role: 'TENANT_STAFF · Orders & Stock Only',
-  },
-  {
-    label: 'Suspended Brand Owner',
-    email: 'owner@knitcraft.com',
-    role: 'TENANT_ADMIN · Subscription Locked',
-  },
-  {
-    label: 'Community Member',
-    email: 'community@codexuniverse.com',
-    role: 'COMMUNITY_MEMBER · Impact Passport',
-  },
-];
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const [email, setEmail] = useState('superadmin@codexuniverse.com');
-  const [password, setPassword] = useState('Codex@123');
+  const { theme, toggleTheme } = useTheme();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -56,7 +25,7 @@ export default function LoginPage() {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError('Unable to reach backend API. Make sure backend is running on port 5000.');
+        setError('Unable to connect to server. Please try again.');
       }
     } finally {
       setSubmitting(false);
@@ -64,57 +33,77 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#181815] text-[#FEFEFE] flex items-center justify-center p-4">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        {/* Login Card */}
-        <div className="bg-[#20201c] border border-[#2e2e29] rounded-2xl p-8 flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#181815] border border-[#2e2e29] flex items-center justify-center">
-                <img src="/logo.png" alt="Codex Universe" className="w-14 h-14 object-contain scale-125" />
-              </div>
-              <span className="text-lg font-bold">Codex Universe</span>
-            </Link>
-            <div>
-              <h1 className="text-2xl font-bold">Sign in to Codex Universe</h1>
-              <p className="text-sm text-[#a1a19a] mt-1">
-                Unified RBAC Login — automatically routes you to Super Admin, Business OS ERP, or Community.
-              </p>
-            </div>
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] flex flex-col">
+      {/* Top Bar */}
+      <header className="px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#181815] border border-[var(--border-main)] flex items-center justify-center">
+            <img src="/logo.png" alt="Codex Universe" className="w-12 h-12 object-contain scale-125" />
+          </div>
+          <span className="text-base font-bold">Codex Universe</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="p-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] transition flex items-center gap-2 text-xs font-semibold"
+        >
+          {theme === 'dark' ? (
+            <>
+              <Sun className="w-4 h-4 text-amber-400" />
+              <span>White</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-4 h-4 text-[#1677FF]" />
+              <span>Black</span>
+            </>
+          )}
+        </button>
+      </header>
+
+      {/* Centered Production Login Card */}
+      <main className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl p-8 space-y-6 shadow-sm">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl font-bold tracking-tight">Sign in</h1>
+            <p className="text-sm text-[var(--text-muted)]">
+              Enter your Codex Universe account credentials to continue.
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 text-xs">
+              <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 text-sm">
                 {error}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="text-xs text-[#a1a19a] block">Email Address</label>
+              <label className="text-sm font-medium block">Email</label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#a1a19a] absolute left-3 top-2.5" />
+                <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-3" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#181815] border border-[#2e2e29] text-sm text-[#FEFEFE] focus:outline-none focus:border-[#1677FF]"
-                  placeholder="you@codexuniverse.com"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] text-sm focus:outline-none focus:border-[#1677FF]"
+                  placeholder="name@company.com"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs text-[#a1a19a] block">Password</label>
+              <label className="text-sm font-medium block">Password</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#a1a19a] absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-3" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#181815] border border-[#2e2e29] text-sm text-[#FEFEFE] focus:outline-none focus:border-[#1677FF]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] text-sm focus:outline-none focus:border-[#1677FF]"
                   placeholder="••••••••"
                 />
               </div>
@@ -123,55 +112,13 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg bg-[#1677FF] text-[#FEFEFE] text-sm font-semibold hover:bg-[#0e63db] disabled:opacity-60 transition"
+              className="w-full py-2.5 rounded-xl bg-[#1677FF] text-[#FEFEFE] text-sm font-semibold hover:bg-[#0e63db] disabled:opacity-60 transition"
             >
               {submitting ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          <p className="text-[11px] text-[#a1a19a]">
-            Default password for all seeded PostgreSQL test accounts: <code className="text-[#FEFEFE]">Codex@123</code>
-          </p>
         </div>
-
-        {/* Seeded Dummy Accounts Quick-Fill Panel */}
-        <div className="bg-[#141411] border border-[#2e2e29] rounded-2xl p-6 space-y-4">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#1677FF]" />
-            <h2 className="text-sm font-bold">Seeded RBAC Test Accounts (1-Click Fill)</h2>
-          </div>
-          <p className="text-xs text-[#a1a19a]">
-            Click any role below to auto-fill credentials and test live PostgreSQL RBAC routing across all 3 dashboards.
-          </p>
-          <div className="space-y-2">
-            {DUMMY_ACCOUNTS.map((acc) => (
-              <button
-                key={acc.email}
-                type="button"
-                onClick={() => {
-                  setEmail(acc.email);
-                  setPassword('Codex@123');
-                  setError(null);
-                }}
-                className={`w-full text-left p-3 rounded-xl border transition ${
-                  email === acc.email
-                    ? 'bg-[#1677FF]/15 border-[#1677FF]'
-                    : 'bg-[#20201c] border-[#2e2e29] hover:border-[#1677FF]/50'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#FEFEFE]">{acc.label}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#181815] text-[#1677FF] font-medium">
-                    Fill
-                  </span>
-                </div>
-                <div className="text-[11px] text-[#a1a19a] font-mono mt-0.5">{acc.email}</div>
-                <div className="text-[11px] text-[#a1a19a] mt-0.5">{acc.role}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }
