@@ -10,6 +10,7 @@ import { DashboardKey } from '@/lib/rbac';
 export interface NavItem {
   id: string;
   label: string;
+  icon?: React.ReactNode;
   locked?: boolean;
   badge?: string;
 }
@@ -52,18 +53,25 @@ export function DashboardShell({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
+  const initials = (user?.fullName || 'CU')
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] flex flex-col lg:flex-row">
-      {/* Sidebar */}
+      {/* Modern Sidebar */}
       <aside className="w-full lg:w-72 bg-[var(--bg-sidebar)] border-b lg:border-b-0 lg:border-r border-[var(--border-main)] p-5 flex flex-col justify-between gap-6 shrink-0">
         <div className="space-y-6">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 px-1">
-            <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#181815] border border-[var(--border-main)] flex items-center justify-center shrink-0">
+          <Link href="/" className="group flex items-center gap-3 px-1">
+            <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#181815] border border-[var(--border-main)] flex items-center justify-center shrink-0 shadow-sm group-hover:border-[#1677FF] transition-colors">
               <img
                 src="/logo.png"
                 alt="Codex Universe"
-                className="w-14 h-14 object-contain scale-125"
+                className="w-13 h-13 object-contain scale-125"
               />
             </div>
             <div className="min-w-0">
@@ -74,38 +82,46 @@ export function DashboardShell({
                 {dashboard === 'super-admin'
                   ? 'Super Admin'
                   : dashboard === 'erp'
-                  ? 'Business OS ERP'
-                  : 'Community Hub'}
+                  ? 'Business OS'
+                  : 'Community'}
               </div>
             </div>
           </Link>
 
           {/* Navigation */}
-          <nav className="space-y-1.5">
-            <div className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Navigation
+          <nav className="space-y-1">
+            <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Menu
             </div>
             {navItems.map((item) =>
               item.locked ? (
                 <div
                   key={item.id}
                   title="Restricted by RBAC"
-                  className="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-muted)] opacity-45 flex items-center justify-between cursor-not-allowed"
+                  className="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-muted)] opacity-40 flex items-center justify-between cursor-not-allowed"
                 >
-                  <span className="truncate">{item.label}</span>
+                  <span className="flex items-center gap-3 truncate">
+                    {item.icon}
+                    <span className="truncate">{item.label}</span>
+                  </span>
                   <span className="text-xs">🔒</span>
                 </div>
               ) : (
                 <button
                   key={item.id}
                   onClick={() => onSelectNav(item.id)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition ${
+                  className={`group w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition-all duration-200 ${
                     activeNav === item.id
-                      ? 'bg-[#1677FF] text-[#FEFEFE] shadow-sm'
-                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]'
+                      ? 'bg-[#1677FF] text-[#FEFEFE] shadow-md shadow-[#1677FF]/25'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)] hover:translate-x-1'
                   }`}
                 >
-                  <span className="truncate">{item.label}</span>
+                  <span className="flex items-center gap-3 truncate">
+                    <span className={activeNav === item.id ? 'text-[#FEFEFE]' : 'text-[var(--text-muted)] group-hover:text-[#1677FF] transition-colors'}>
+                      {item.icon}
+                    </span>
+                    <span className="truncate">{item.label}</span>
+                  </span>
                   {item.badge && (
                     <span className="px-2 py-0.5 rounded-md bg-black/20 text-xs font-semibold shrink-0 ml-2">
                       {item.badge}
@@ -117,20 +133,20 @@ export function DashboardShell({
           </nav>
         </div>
 
-        {/* User Footer */}
+        {/* User Profile Footer */}
         <div className="pt-4 border-t border-[var(--border-main)] space-y-3">
-          <div className="px-1 space-y-0.5">
-            <div className="text-sm font-semibold truncate">{user?.fullName}</div>
-            <div className="text-xs text-[var(--text-muted)] truncate">{user?.email}</div>
-            <div className="pt-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#1677FF]/15 text-[#1677FF] text-xs font-semibold">
-                {user?.tenant ? `${user.tenant.role} · ${user.tenant.name}` : user?.platformRole}
-              </span>
+          <div className="flex items-center gap-3 px-1">
+            <div className="w-10 h-10 rounded-xl bg-[#1677FF]/15 text-[#1677FF] border border-[#1677FF]/30 flex items-center justify-center text-xs font-bold shrink-0">
+              {initials}
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-semibold truncate">{user?.fullName}</div>
+              <div className="text-xs text-[var(--text-muted)] truncate">{user?.email}</div>
             </div>
           </div>
           <button
             onClick={logout}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-sm font-medium hover:bg-[var(--bg-hover)] transition"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-sm font-medium hover:border-[#1677FF]/50 hover:bg-[var(--bg-hover)] transition-all duration-200"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -139,19 +155,23 @@ export function DashboardShell({
       </aside>
 
       {/* Main Full-Width Content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="border-b border-[var(--border-main)] bg-[var(--bg-surface)] px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="relative flex-1 flex flex-col min-w-0 overflow-x-hidden">
+        {/* Subtle Ambient Top Glow */}
+        <div className="pointer-events-none absolute -top-24 right-1/4 w-[420px] h-[220px] rounded-full bg-[#1677FF]/10 blur-[100px]" />
+
+        {/* Sticky Glass Topbar */}
+        <header className="sticky top-0 z-20 border-b border-[var(--border-main)] bg-[var(--bg-surface)]/85 backdrop-blur-md px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
             <p className="text-sm text-[var(--text-muted)] mt-0.5">{subtitle}</p>
           </div>
 
-          {/* Top-Right Controls: Back to Super Admin (when inspecting child) + Page Action + Theme + Settings */}
+          {/* Top-Right Controls */}
           <div className="flex items-center gap-2.5">
             {isSuperAdmin && dashboard !== 'super-admin' && (
               <Link
                 href="/super-admin"
-                className="px-3.5 py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold flex items-center gap-1.5 transition"
+                className="px-3.5 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold flex items-center gap-1.5 transition-all duration-200 hover:-translate-x-0.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Super Admin</span>
@@ -164,7 +184,7 @@ export function DashboardShell({
               type="button"
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Switch to White Theme' : 'Switch to Black Theme'}
-              className="p-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] transition flex items-center gap-2 text-xs font-semibold"
+              className="p-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] hover:border-[#1677FF]/40 transition-all duration-200 flex items-center gap-2 text-xs font-semibold"
             >
               {theme === 'dark' ? (
                 <>
@@ -185,19 +205,18 @@ export function DashboardShell({
                 type="button"
                 onClick={() => setSettingsOpen((prev) => !prev)}
                 title="Dashboard Settings"
-                className="p-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] transition"
+                className="group p-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] hover:border-[#1677FF]/40 transition-all duration-200"
               >
-                <Settings className="w-4 h-4" />
+                <Settings className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
               </button>
 
               {settingsOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-xl p-4 space-y-4 z-50">
+                <div className="animate-scale-in absolute right-0 mt-2.5 w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-4 space-y-4 z-50">
                   <div className="pb-3 border-b border-[var(--border-main)]">
                     <div className="text-sm font-bold">Dashboard Settings</div>
                     <div className="text-xs text-[var(--text-muted)] truncate">{user?.email}</div>
                   </div>
 
-                  {/* Theme Selector */}
                   <div className="space-y-2">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                       Appearance Theme
@@ -230,9 +249,8 @@ export function DashboardShell({
                     </div>
                   </div>
 
-                  {/* Account Role Summary */}
                   <div className="p-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] text-xs space-y-1">
-                    <div className="text-[var(--text-muted)]">Active RBAC Role</div>
+                    <div className="text-[var(--text-muted)]">Role</div>
                     <div className="font-semibold text-[#1677FF]">
                       {user?.tenant ? `${user.tenant.role} (${user.tenant.name})` : user?.platformRole}
                     </div>
@@ -241,7 +259,7 @@ export function DashboardShell({
                   <button
                     type="button"
                     onClick={logout}
-                    className="w-full py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-xs font-semibold flex items-center justify-center gap-2"
+                    className="w-full py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-xs font-semibold flex items-center justify-center gap-2 transition"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     Sign Out
@@ -252,7 +270,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="flex-1 p-6 lg:p-8 w-full">{children}</main>
+        <main className="relative z-10 flex-1 p-6 lg:p-8 w-full">{children}</main>
       </div>
     </div>
   );
