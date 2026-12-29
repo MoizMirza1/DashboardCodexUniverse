@@ -64,46 +64,46 @@ export default function ErpDashboardPage() {
         onSelectNav={setActiveMod}
       >
         {suspendedMsg ? (
-          <div className="p-10 rounded-2xl bg-[#20201c] border border-red-500/40 text-center space-y-4 max-w-xl mx-auto mt-12">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-semibold">
+          <div className="p-10 rounded-2xl bg-[var(--bg-surface)] border border-red-500/40 text-center space-y-4 max-w-xl mx-auto mt-12">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-red-500/15 text-red-500 text-xs font-semibold">
               Subscription Suspended
             </span>
             <h2 className="text-xl font-bold">Workspace Temporarily Locked</h2>
-            <p className="text-sm text-[#a1a19a]">{suspendedMsg}</p>
+            <p className="text-sm text-[var(--text-muted)]">{suspendedMsg}</p>
           </div>
         ) : (
           <div className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-              <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-                <div className="text-sm text-[#a1a19a]">Monthly Orders</div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Monthly Orders</div>
                 <div className="text-3xl font-bold mt-2">{overview?.kpis.monthlyOrders ?? 148}</div>
               </div>
-              <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-                <div className="text-sm text-[#a1a19a]">Gross Sales</div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Gross Sales</div>
                 <div className="text-3xl font-bold mt-2 text-[#1677FF]">
                   ${overview?.kpis.grossRevenueUsd ?? 5420}
                 </div>
               </div>
-              <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-                <div className="text-sm text-[#a1a19a]">Pending COD</div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Pending COD</div>
                 <div className="text-3xl font-bold mt-2">${overview?.kpis.pendingCodUsd ?? 1280}</div>
               </div>
-              <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-                <div className="text-sm text-[#a1a19a]">Low Stock Variants</div>
+              <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+                <div className="text-sm text-[var(--text-muted)]">Low Stock Variants</div>
                 <div className="text-3xl font-bold mt-2">{overview?.kpis.lowStockVariants ?? 4}</div>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29] space-y-3">
+            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-bold uppercase tracking-wide text-[#1677FF]">
                   Active Module: {ERP_MODULES.find((m) => m.id === activeMod)?.label}
                 </h2>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#181815] border border-[#2e2e29] text-[#a1a19a]">
+                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-main)] text-[var(--text-muted)]">
                   tenant_id: {user?.tenant?.id || 'SUPER_ADMIN_PREVIEW'}
                 </span>
               </div>
-              <p className="text-sm text-[#a1a19a]">
+              <p className="text-sm text-[var(--text-muted)]">
                 RBAC &amp; multi-tenant isolation are active. Phase 2 will plug live Clothing &amp; Fashion CRUD tables directly into this module shell.
               </p>
             </div>

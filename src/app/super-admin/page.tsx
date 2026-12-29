@@ -132,36 +132,36 @@ export default function SuperAdminPage() {
 
         {/* KPI Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-          <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-            <div className="text-sm text-[#a1a19a]">Active ERP Tenants</div>
+          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+            <div className="text-sm text-[var(--text-muted)]">Active ERP Tenants</div>
             <div className="text-3xl font-bold mt-2">{data?.kpis.activeTenants ?? '—'}</div>
           </div>
-          <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-            <div className="text-sm text-[#a1a19a]">Monthly SaaS MRR</div>
+          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+            <div className="text-sm text-[var(--text-muted)]">Monthly SaaS MRR</div>
             <div className="text-3xl font-bold mt-2 text-[#1677FF]">${data?.kpis.monthlyMrrUsd ?? 0}</div>
           </div>
-          <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-            <div className="text-sm text-[#a1a19a]">Studio Projects</div>
+          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+            <div className="text-sm text-[var(--text-muted)]">Studio Projects</div>
             <div className="text-3xl font-bold mt-2">{data?.kpis.studioProjectsCount ?? '—'}</div>
           </div>
-          <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29]">
-            <div className="text-sm text-[#a1a19a]">Total Platform Users</div>
+          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
+            <div className="text-sm text-[var(--text-muted)]">Total Platform Users</div>
             <div className="text-3xl font-bold mt-2">{data?.kpis.totalUsers ?? '—'}</div>
           </div>
         </div>
 
         {/* Tenants Table */}
         {activeNav === 'tenants' && isSuperAdmin && (
-          <div className="bg-[#20201c] border border-[#2e2e29] rounded-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#2e2e29] flex items-center justify-between">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-[var(--border-main)] flex items-center justify-between">
               <h2 className="text-base font-bold">Business OS — Clothing Brand Tenants</h2>
-              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-medium">
+              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-medium">
                 Live Neon PostgreSQL
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#141411] text-[#a1a19a] border-b border-[#2e2e29] text-xs uppercase tracking-wider">
+                <thead className="bg-[var(--bg-subtle)] text-[var(--text-muted)] border-b border-[var(--border-main)] text-xs uppercase tracking-wider">
                   <tr>
                     <th className="py-4 px-6">Brand</th>
                     <th className="py-4 px-6">Owner Email</th>
@@ -170,13 +170,13 @@ export default function SuperAdminPage() {
                     <th className="py-4 px-6 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2e2e29]">
+                <tbody className="divide-y divide-[var(--border-main)]">
                   {data?.tenants.map((t) => {
                     const status = t.subscription?.status ?? 'SUSPENDED';
                     return (
-                      <tr key={t.id} className="hover:bg-[#181815]/60 transition">
+                      <tr key={t.id} className="hover:bg-[var(--bg-hover)] transition">
                         <td className="py-4 px-6 font-semibold">{t.name}</td>
-                        <td className="py-4 px-6 font-mono text-[#a1a19a] text-xs">{t.contactEmail}</td>
+                        <td className="py-4 px-6 font-mono text-[var(--text-muted)] text-xs">{t.contactEmail}</td>
                         <td className="py-4 px-6">
                           {t.subscription?.plan} (${t.subscription?.monthlyPriceUsd ?? 0}/mo)
                         </td>
@@ -184,8 +184,8 @@ export default function SuperAdminPage() {
                           <span
                             className={`px-3 py-1 rounded-full text-xs font-semibold ${
                               status === 'ACTIVE'
-                                ? 'bg-emerald-500/15 text-emerald-400'
-                                : 'bg-red-500/15 text-red-400'
+                                ? 'bg-emerald-500/15 text-emerald-500'
+                                : 'bg-red-500/15 text-red-500'
                             }`}
                           >
                             {status}
@@ -194,7 +194,7 @@ export default function SuperAdminPage() {
                         <td className="py-4 px-6 text-right">
                           <button
                             onClick={() => handleToggleStatus(t.id, status)}
-                            className="px-4 py-1.5 rounded-lg border border-[#2e2e29] bg-[#181815] hover:border-[#1677FF] text-xs font-semibold transition"
+                            className="px-4 py-1.5 rounded-lg border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold transition"
                           >
                             {status === 'ACTIVE' ? 'Suspend' : 'Activate'}
                           </button>
@@ -210,23 +210,23 @@ export default function SuperAdminPage() {
 
         {/* Studio Projects */}
         {(activeNav === 'studio' || !isSuperAdmin) && (
-          <div className="bg-[#20201c] border border-[#2e2e29] rounded-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#2e2e29]">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-[var(--border-main)]">
               <h2 className="text-base font-bold">Codex Studio — Client Projects</h2>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {data?.studioProjects.map((p) => (
-                <div key={p.id} className="p-5 rounded-xl bg-[#181815] border border-[#2e2e29] space-y-3 text-sm">
+                <div key={p.id} className="p-5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] space-y-3 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-base">{p.clientName}</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-[#1677FF]/15 text-[#1677FF] text-xs font-semibold">
                       {p.status}
                     </span>
                   </div>
-                  <div className="text-[#a1a19a]">{p.projectTitle}</div>
-                  <div className="pt-3 border-t border-[#2e2e29] flex justify-between text-xs text-[#a1a19a]">
+                  <div className="text-[var(--text-muted)]">{p.projectTitle}</div>
+                  <div className="pt-3 border-t border-[var(--border-main)] flex justify-between text-xs text-[var(--text-muted)]">
                     <span>Source: {p.source}</span>
-                    <span className="text-[#FEFEFE] font-bold text-sm">${p.budgetUsd}</span>
+                    <span className="text-[var(--text-main)] font-bold text-sm">${p.budgetUsd}</span>
                   </div>
                 </div>
               ))}
@@ -235,9 +235,9 @@ export default function SuperAdminPage() {
         )}
 
         {activeNav === 'community' && isSuperAdmin && (
-          <div className="p-6 rounded-2xl bg-[#20201c] border border-[#2e2e29] space-y-2">
+          <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-2">
             <h2 className="text-base font-bold">Codex Community Governance (Phase 3 Ready)</h2>
-            <p className="text-sm text-[#a1a19a]">
+            <p className="text-sm text-[var(--text-muted)]">
               Community RBAC roles are live. Use the Dashboard Switcher in the sidebar to inspect the Community Dashboard directly.
             </p>
           </div>
@@ -245,14 +245,14 @@ export default function SuperAdminPage() {
 
         {/* Create Tenant Modal */}
         {showModal && (
-          <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <form
               onSubmit={handleCreateTenant}
-              className="bg-[#20201c] border border-[#2e2e29] rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl"
+              className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl"
             >
               <div>
                 <h3 className="text-lg font-bold">Provision New Clothing Brand Tenant</h3>
-                <p className="text-xs text-[#a1a19a] mt-1">
+                <p className="text-xs text-[var(--text-muted)] mt-1">
                   Creates an isolated ERP workspace &amp; assigns TENANT_ADMIN (default password: Codex@123).
                 </p>
               </div>
@@ -262,14 +262,14 @@ export default function SuperAdminPage() {
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
                   placeholder="Brand Name (e.g., StreetVibe Apparel)"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#181815] border border-[#2e2e29] focus:outline-none focus:border-[#1677FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF]"
                 />
                 <input
                   required
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value)}
                   placeholder="Owner Full Name"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#181815] border border-[#2e2e29] focus:outline-none focus:border-[#1677FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF]"
                 />
                 <input
                   required
@@ -277,14 +277,14 @@ export default function SuperAdminPage() {
                   value={ownerEmail}
                   onChange={(e) => setOwnerEmail(e.target.value)}
                   placeholder="Owner Email (e.g., owner@streetvibe.com)"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#181815] border border-[#2e2e29] focus:outline-none focus:border-[#1677FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF]"
                 />
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[#2e2e29] text-sm font-medium"
+                  className="px-4 py-2 rounded-xl border border-[var(--border-main)] text-sm font-medium"
                 >
                   Cancel
                 </button>

@@ -22,7 +22,7 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#181815] flex items-center justify-center text-sm text-[#a1a19a]">
+      <div className="min-h-screen bg-[var(--bg-main)] flex items-center justify-center text-sm text-[var(--text-muted)]">
         Verifying Codex Universe session...
       </div>
     );
@@ -32,13 +32,13 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
 
   if (!canAccessDashboard(user, dashboard)) {
     return (
-      <div className="min-h-screen bg-[#181815] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <div className="px-3 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30 text-xs font-semibold">
+      <div className="min-h-screen bg-[var(--bg-main)] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="px-3 py-1 rounded-full bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-semibold">
           403 · RBAC Access Restricted
         </div>
-        <h1 className="text-xl font-bold text-[#FEFEFE]">You do not have access to this dashboard</h1>
-        <p className="text-sm text-[#a1a19a] max-w-md">
-          Signed in as <strong className="text-[#FEFEFE]">{user.email}</strong> ({user.platformRole}).
+        <h1 className="text-xl font-bold text-[var(--text-main)]">You do not have access to this dashboard</h1>
+        <p className="text-sm text-[var(--text-muted)] max-w-md">
+          Signed in as <strong className="text-[var(--text-main)]">{user.email}</strong> ({user.platformRole}).
         </p>
         <div className="flex gap-3">
           <button
@@ -49,7 +49,7 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
           </button>
           <button
             onClick={logout}
-            className="px-4 py-2 rounded-lg border border-[#2e2e29] bg-[#20201c] text-xs font-semibold hover:bg-[#2a2a25]"
+            className="px-4 py-2 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] text-xs font-semibold hover:bg-[var(--bg-hover)]"
           >
             Switch Account
           </button>
