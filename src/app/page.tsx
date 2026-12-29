@@ -47,10 +47,7 @@ export default function HomePage() {
         </h1>
 
         <p className="animate-fade-up-delay-2 text-lg sm:text-2xl text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed font-normal">
-          One unified platform powering{' '}
-          <span className="text-[var(--text-main)] font-semibold">Codex Studio</span>,{' '}
-          <span className="text-[var(--text-main)] font-semibold">Business OS</span>, and{' '}
-          <span className="text-[var(--text-main)] font-semibold">Community</span>.
+          Smart digital infrastructure built for modern teams and growing businesses.
         </p>
 
         <div className="animate-fade-up-delay-3 pt-4 flex justify-center">
