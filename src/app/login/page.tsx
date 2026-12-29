@@ -65,16 +65,19 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#181815] text-[#FEFEFE] flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
         {/* Login Card */}
-        <div className="bg-[#20201c] border border-[#2e2e29] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div className="bg-[#20201c] border border-[#2e2e29] rounded-2xl p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <img src="/logo.png" alt="Codex Universe" className="h-10 w-auto rounded-lg" />
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#181815] border border-[#2e2e29] flex items-center justify-center">
+                <img src="/logo.png" alt="Codex Universe" className="w-14 h-14 object-contain scale-125" />
+              </div>
+              <span className="text-lg font-bold">Codex Universe</span>
             </Link>
             <div>
-              <h1 className="text-xl font-bold">Sign in to Codex Universe</h1>
-              <p className="text-xs text-[#a1a19a] mt-1">
+              <h1 className="text-2xl font-bold">Sign in to Codex Universe</h1>
+              <p className="text-sm text-[#a1a19a] mt-1">
                 Unified RBAC Login — automatically routes you to Super Admin, Business OS ERP, or Community.
               </p>
             </div>
