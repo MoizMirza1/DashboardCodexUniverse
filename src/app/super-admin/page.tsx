@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
-import { Plus } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Plus } from 'lucide-react';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { DashboardShell, NavItem } from '@/components/layout/DashboardShell';
 import { apiRequest } from '@/lib/api';
@@ -204,12 +205,21 @@ export default function SuperAdminPage() {
                           </span>
                         </td>
                         <td className="py-4 px-6 text-right">
-                          <button
-                            onClick={() => handleToggleStatus(t.id, status)}
-                            className="px-4 py-1.5 rounded-lg border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold transition"
-                          >
-                            {status === 'ACTIVE' ? 'Suspend' : 'Activate'}
-                          </button>
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              onClick={() => handleToggleStatus(t.id, status)}
+                              className="px-3.5 py-1.5 rounded-lg border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold transition"
+                            >
+                              {status === 'ACTIVE' ? 'Suspend' : 'Activate'}
+                            </button>
+                            <Link
+                              href={`/erp?tenantId=${t.id}`}
+                              className="px-3.5 py-1.5 rounded-lg bg-[#1677FF] text-[#FEFEFE] hover:bg-[#0e63db] text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                            >
+                              <span>Open ERP</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
                         </td>
                       </tr>
                     );
@@ -246,8 +256,27 @@ export default function SuperAdminPage() {
           </div>
         )}
 
+        {/* Community Tab with Direct Access Button */}
+        {activeNav === 'community' && isSuperAdmin && (
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="text-base font-bold">Codex Community</h2>
+              <p className="text-sm text-[var(--text-muted)]">
+                Access and manage the Codex Community dashboard as Super Admin.
+              </p>
+            </div>
+            <Link
+              href="/community"
+              className="px-4 py-2.5 rounded-xl bg-[#1677FF] text-[#FEFEFE] hover:bg-[#0e63db] text-sm font-semibold inline-flex items-center gap-2 transition shrink-0"
+            >
+              <span>Open Community</span>
+              <ExternalLink className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
+
         {/* Clean Empty Shell for Other Tabs */}
-        {['subscriptions', 'community', 'team', 'audit'].includes(activeNav) && isSuperAdmin && (
+        {['subscriptions', 'team', 'audit'].includes(activeNav) && isSuperAdmin && (
           <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl p-12 text-center space-y-2">
             <h2 className="text-base font-semibold">{currentTabLabel}</h2>
             <p className="text-sm text-[var(--text-muted)]">No data available yet.</p>

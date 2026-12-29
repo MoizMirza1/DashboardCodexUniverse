@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { LogOut, Moon, Settings, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowLeft, LogOut, Moon, Settings, Sun } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { DashboardKey } from '@/lib/rbac';
@@ -80,48 +80,6 @@ export function DashboardShell({
             </div>
           </Link>
 
-          {/* Super Admin Cross-Dashboard Switcher */}
-          {isSuperAdmin && (
-            <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1677FF]">
-                <ShieldCheck className="w-4 h-4" />
-                Dashboard Switcher
-              </div>
-              <div className="grid grid-cols-3 gap-1.5 text-xs">
-                <Link
-                  href="/super-admin"
-                  className={`text-center py-1.5 rounded-lg font-medium transition ${
-                    dashboard === 'super-admin'
-                      ? 'bg-[#1677FF] text-[#FEFEFE]'
-                      : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                  }`}
-                >
-                  Admin
-                </Link>
-                <Link
-                  href="/erp"
-                  className={`text-center py-1.5 rounded-lg font-medium transition ${
-                    dashboard === 'erp'
-                      ? 'bg-[#1677FF] text-[#FEFEFE]'
-                      : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                  }`}
-                >
-                  ERP
-                </Link>
-                <Link
-                  href="/community"
-                  className={`text-center py-1.5 rounded-lg font-medium transition ${
-                    dashboard === 'community'
-                      ? 'bg-[#1677FF] text-[#FEFEFE]'
-                      : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                  }`}
-                >
-                  Comm
-                </Link>
-              </div>
-            </div>
-          )}
-
           {/* Navigation */}
           <nav className="space-y-1.5">
             <div className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -188,8 +146,17 @@ export function DashboardShell({
             <p className="text-sm text-[var(--text-muted)] mt-0.5">{subtitle}</p>
           </div>
 
-          {/* Top-Right Controls: Page Action + Quick Theme Toggle + Settings Dropdown */}
+          {/* Top-Right Controls: Back to Super Admin (when inspecting child) + Page Action + Theme + Settings */}
           <div className="flex items-center gap-2.5">
+            {isSuperAdmin && dashboard !== 'super-admin' && (
+              <Link
+                href="/super-admin"
+                className="px-3.5 py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold flex items-center gap-1.5 transition"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Super Admin</span>
+              </Link>
+            )}
             {headerAction}
 
             {/* 1-Click Black / White Theme Switcher */}

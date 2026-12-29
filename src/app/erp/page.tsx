@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { DashboardShell, NavItem } from '@/components/layout/DashboardShell';
 import { ERP_MODULES } from '@/lib/rbac';
@@ -21,17 +22,25 @@ interface ErpOverview {
   };
 }
 
-export default function ErpDashboardPage() {
+function ErpDashboardContent() {
   const { user } = useAuth();
+  const searchParams = useSearchParams();
+  const queryTenantId = searchParams.get('tenantId');
+
   const [activeMod, setActiveMod] = useState('dashboard');
   const [overview, setOverview] = useState<ErpOverview | null>(null);
   const [suspendedMsg, setSuspendedMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
-    if (user.platformRole === 'SUPER_ADMIN' && !user.tenant) return;
+    if (user.platformRole === 'SUPER_ADMIN' && !queryTenantId && !user.tenant) return;
 
-    apiRequest<ErpOverview>('/erp/overview')
+    const endpoint =
+      user.platformRole === 'SUPER_ADMIN' && queryTenantId
+        ? `/erp/overview?tenantId=${encodeURIComponent(queryTenantId)}`
+        : '/erp/overview';
+
+    apiRequest<ErpOverview>(endpoint)
       .then((data) => {
         setOverview(data);
         setSuspendedMsg(null);
@@ -41,7 +50,7 @@ export default function ErpDashboardPage() {
           setSuspendedMsg(err.message);
         }
       });
-  }, [user]);
+  }, [user, queryTenantId]);
 
   const allowed = user?.tenant?.allowedModules ?? ERP_MODULES.map((m) => m.id);
   const isSuperOrOwner =
@@ -54,12 +63,13 @@ export default function ErpDashboardPage() {
   }));
 
   const currentModuleLabel = ERP_MODULES.find((m) => m.id === activeMod)?.label || 'Dashboard';
+  const workspaceTitle = overview?.tenant?.name || user?.tenant?.name || 'Business OS';
 
   return (
     <ProtectedRoute dashboard="erp">
       <DashboardShell
         dashboard="erp"
-        title={user?.tenant?.name || 'Business OS'}
+        title={workspaceTitle}
         subtitle="Clothing & Fashion ERP"
         navItems={navItems}
         activeNav={activeMod}
@@ -109,5 +119,19 @@ export default function ErpDashboardPage() {
         )}
       </DashboardShell>
     </ProtectedRoute>
+  );
+}
+
+export default function ErpDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[var(--bg-main)] flex items-center justify-center text-sm text-[var(--text-muted)]">
+          Loading workspace...
+        </div>
+      }
+    >
+      <ErpDashboardContent />
+    </Suspense>
   );
 }
