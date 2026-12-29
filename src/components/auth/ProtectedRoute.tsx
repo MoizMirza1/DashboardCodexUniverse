@@ -14,11 +14,18 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
 
+  const portalLoginPath =
+    dashboard === 'super-admin'
+      ? '/super-admin/login'
+      : dashboard === 'erp'
+      ? '/erp/login'
+      : '/community/login';
+
   useEffect(() => {
     if (!loading && !user) {
-      router.replace('/login');
+      router.replace(portalLoginPath);
     }
-  }, [loading, user, router]);
+  }, [loading, user, router, portalLoginPath]);
 
   if (loading) {
     return (
@@ -48,7 +55,7 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
             Go to My Dashboard
           </button>
           <button
-            onClick={logout}
+            onClick={() => logout(portalLoginPath)}
             className="px-4 py-2 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] text-xs font-semibold hover:bg-[var(--bg-hover)]"
           >
             Switch Account

@@ -5,11 +5,13 @@ import { useRouter } from 'next/navigation';
 import { AuthUser } from '@/types/auth';
 import { apiRequest } from '@/lib/api';
 
+export type AuthPortal = 'admin' | 'business' | 'community';
+
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
+  login: (email: string, password: string, portal?: AuthPortal) => Promise<void>;
+  logout: (redirectPath?: string) => Promise<void>;
   refreshUser: () => Promise<void>;
 }
 
@@ -38,14 +40,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, portal?: AuthPortal) => {
     const result = await apiRequest<{
       token: string;
       redirectTo: string;
       user: AuthUser;
     }>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, ...(portal ? { portal } : {}) }),
     });
 
     localStorage.setItem('codex_token', result.token);
@@ -53,7 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.push(result.redirectTo);
   };
 
-  const logout = async () => {
+  const logout = async (redirectPath = '/login') => {
     try {
       await apiRequest('/auth/logout', { method: 'POST' });
     } catch {
@@ -61,7 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     localStorage.removeItem('codex_token');
     setUser(null);
-    router.push('/login');
+    router.push(redirectPath);
   };
 
   return (

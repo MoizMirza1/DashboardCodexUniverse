@@ -12,6 +12,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Plus,
+  RefreshCw,
   Shield,
   Users,
 } from 'lucide-react';
@@ -62,7 +63,17 @@ export default function SuperAdminPage() {
   const [brandName, setBrandName] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [ownerEmail, setOwnerEmail] = useState('');
+  const [ownerPassword, setOwnerPassword] = useState('');
   const [creating, setCreating] = useState(false);
+
+  const generatePassword = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$';
+    let pwd = '';
+    for (let i = 0; i < 12; i++) {
+      pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setOwnerPassword(pwd);
+  };
 
   const fetchOverview = useCallback(async () => {
     try {
@@ -102,6 +113,7 @@ export default function SuperAdminPage() {
           brandName,
           ownerName,
           ownerEmail,
+          ownerPassword,
           plan: 'MONTHLY',
           monthlyPriceUsd: 59,
         }),
@@ -109,6 +121,7 @@ export default function SuperAdminPage() {
       setBrandName('');
       setOwnerName('');
       setOwnerEmail('');
+      setOwnerPassword('');
       setShowModal(false);
       fetchOverview();
     } finally {
@@ -361,6 +374,25 @@ export default function SuperAdminPage() {
                   placeholder="Owner Email"
                   className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] focus:outline-none focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/20 transition"
                 />
+                <div className="flex gap-2">
+                  <input
+                    required
+                    minLength={6}
+                    type="text"
+                    value={ownerPassword}
+                    onChange={(e) => setOwnerPassword(e.target.value)}
+                    placeholder="Owner Password (min 6 chars)"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-main)] font-mono focus:outline-none focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/20 transition"
+                  />
+                  <button
+                    type="button"
+                    onClick={generatePassword}
+                    className="px-3.5 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold inline-flex items-center gap-1.5 transition shrink-0"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Generate
+                  </button>
+                </div>
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button

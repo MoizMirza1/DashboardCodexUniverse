@@ -53,8 +53,17 @@ export function DashboardShell({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
+  const portalLoginPath =
+    dashboard === 'super-admin'
+      ? '/super-admin/login'
+      : dashboard === 'erp'
+      ? '/erp/login'
+      : '/community/login';
+
   const initials = (user?.fullName || 'CU')
-    .split(' ')
+    .replace(/[^a-zA-Z0-9\s]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
     .map((w) => w[0])
     .join('')
     .slice(0, 2)
@@ -145,7 +154,7 @@ export function DashboardShell({
             </div>
           </div>
           <button
-            onClick={logout}
+            onClick={() => logout(portalLoginPath)}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-sm font-medium hover:border-[#1677FF]/50 hover:bg-[var(--bg-hover)] transition-all duration-200"
           >
             <LogOut className="w-4 h-4" />
@@ -258,7 +267,7 @@ export function DashboardShell({
 
                   <button
                     type="button"
-                    onClick={logout}
+                    onClick={() => logout(portalLoginPath)}
                     className="w-full py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-xs font-semibold flex items-center justify-center gap-2 transition"
                   >
                     <LogOut className="w-3.5 h-3.5" />
