@@ -40,14 +40,30 @@ export async function apiRequest<T>(
   return payload.data as T;
 }
 
+export type UploadCategory =
+  | 'platform_branding'
+  | 'platform_avatar'
+  | 'studio_client'
+  | 'studio_project'
+  | 'community_avatar'
+  | 'community_project'
+  | 'business_logo'
+  | 'business_product'
+  | 'business_production'
+  | 'business_receipt'
+  | 'business_return'
+  | 'business_staff';
+
 export async function uploadImageFile(
   file: File,
-  folder = 'general'
-): Promise<{ url: string; publicId: string }> {
+  category: UploadCategory = 'platform_branding',
+  tenantId?: string
+): Promise<{ url: string; publicId: string; folder: string }> {
   const token = typeof window !== 'undefined' ? localStorage.getItem('codex_token') : null;
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('folder', folder);
+  formData.append('category', category);
+  if (tenantId) formData.append('tenantId', tenantId);
 
   const res = await fetch(`${API_BASE}/upload/image`, {
     method: 'POST',
@@ -62,5 +78,5 @@ export async function uploadImageFile(
   if (!res.ok) {
     throw new ApiError(payload?.message || 'Image upload failed', res.status, payload?.code);
   }
-  return payload.data as { url: string; publicId: string };
+  return payload.data as { url: string; publicId: string; folder: string };
 }
