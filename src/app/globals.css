@@ -1,37 +1,51 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="dark"] {
-  --bg-main: #181815;
-  --bg-sidebar: #141411;
-  --bg-surface: #20201c;
-  --bg-subtle: #181815;
-  --bg-hover: #2a2a25;
-  --border-main: #2e2e29;
-  --text-main: #fefefe;
-  --text-muted: #a1a19a;
-  --codex-blue: #1677ff;
-  --codex-blue-hover: #0e63db;
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-[data-theme="light"] {
-  --bg-main: #f4f5f7;
-  --bg-sidebar: #fefefe;
-  --bg-surface: #fefefe;
-  --bg-subtle: #f4f5f7;
-  --bg-hover: #eef0f4;
-  --border-main: #e2e5ea;
-  --text-main: #181815;
-  --text-muted: #5c5e63;
+/* Signature Codex Universe Matte Black + Electric Blue Theme */
+:root,
+[data-theme="dark"] {
+  --bg-main: #121210;
+  --bg-sidebar: #161613;
+  --bg-surface: #1c1c19;
+  --bg-subtle: #141411;
+  --bg-hover: #252520;
+  --border-main: #2b2b26;
+  --text-main: #fefefe;
+  --text-muted: #9b9b94;
   --codex-blue: #1677ff;
   --codex-blue-hover: #0e63db;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Signature Codex Universe Clean White + Electric Blue Theme */
+[data-theme="light"] {
+  --bg-main: #f5f7fb;
+  --bg-sidebar: #fefefe;
+  --bg-surface: #fefefe;
+  --bg-subtle: #f1f4f9;
+  --bg-hover: #e9eef6;
+  --border-main: #e2e8f0;
+  --text-main: #181815;
+  --text-muted: #5a6270;
+  --codex-blue: #1677ff;
+  --codex-blue-hover: #0e63db;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 
 body {
   background-color: var(--bg-main);
   color: var(--text-main);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 @keyframes fadeUp {
@@ -64,22 +78,22 @@ body {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-fade-up-delay-1 {
   opacity: 0;
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
 }
 
 .animate-fade-up-delay-2 {
   opacity: 0;
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
 }
 
 .animate-fade-up-delay-3 {
   opacity: 0;
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
 }
 
 .animate-float-slow {

@@ -39,3 +39,28 @@ export async function apiRequest<T>(
 
   return payload.data as T;
 }
+
+export async function uploadImageFile(
+  file: File,
+  folder = 'general'
+): Promise<{ url: string; publicId: string }> {
+  const token = typeof window !== 'undefined' ? localStorage.getItem('codex_token') : null;
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('folder', folder);
+
+  const res = await fetch(`${API_BASE}/upload/image`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: formData,
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(payload?.message || 'Image upload failed', res.status, payload?.code);
+  }
+  return payload.data as { url: string; publicId: string };
+}
