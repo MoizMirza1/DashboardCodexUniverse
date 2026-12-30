@@ -108,8 +108,8 @@ export function PortalLoginView({
           <div className="pt-4 grid grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-[#20201c]/80 backdrop-blur-md border border-[#2e2e29] space-y-1.5">
               <ShieldCheck className="w-5 h-5 text-[#1677FF]" />
-              <div className="text-sm font-semibold">Role-Based Security</div>
-              <div className="text-xs text-[#a1a19a]">Dedicated portal access</div>
+              <div className="text-sm font-semibold">Enterprise Security</div>
+              <div className="text-xs text-[#a1a19a]">Encrypted workspace protection</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#20201c]/80 backdrop-blur-md border border-[#2e2e29] space-y-1.5">
               <Zap className="w-5 h-5 text-[#1677FF]" />
