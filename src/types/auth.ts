@@ -22,7 +22,10 @@ export interface AuthUser {
   id: string;
   email: string;
   fullName: string;
+  avatarUrl?: string | null;
   platformRole: PlatformRole;
+  lastLoginAt?: string | null;
+  createdAt?: string | null;
   redirectTo?: string;
   tenant: TenantInfo | null;
 }

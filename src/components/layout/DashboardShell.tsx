@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, LogOut, Moon, Settings, Sun } from 'lucide-react';
+import { ArrowLeft, LogOut, Moon, Settings, Sun, User } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { DashboardKey } from '@/lib/rbac';
@@ -144,15 +144,26 @@ export function DashboardShell({
 
         {/* User Profile Footer */}
         <div className="pt-4 border-t border-[var(--border-main)] space-y-3">
-          <div className="flex items-center gap-3 px-1">
-            <div className="w-10 h-10 rounded-xl bg-[#1677FF]/15 text-[#1677FF] border border-[#1677FF]/30 flex items-center justify-center text-xs font-bold shrink-0">
-              {initials}
-            </div>
+          <Link
+            href="/profile"
+            className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-[var(--bg-hover)] transition"
+          >
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.fullName}
+                className="w-10 h-10 rounded-xl object-cover border border-[var(--border-main)] shrink-0"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-xl bg-[#1677FF]/15 text-[#1677FF] border border-[#1677FF]/30 flex items-center justify-center text-xs font-bold shrink-0">
+                {initials}
+              </div>
+            )}
             <div className="min-w-0">
               <div className="text-sm font-semibold truncate">{user?.fullName}</div>
               <div className="text-xs text-[var(--text-muted)] truncate">{user?.email}</div>
             </div>
-          </div>
+          </Link>
           <button
             onClick={() => logout(portalLoginPath)}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-sm font-medium hover:border-[#1677FF]/50 hover:bg-[var(--bg-hover)] transition-all duration-200"
@@ -264,6 +275,15 @@ export function DashboardShell({
                       {user?.tenant ? `${user.tenant.role} (${user.tenant.name})` : user?.platformRole}
                     </div>
                   </div>
+
+                  <Link
+                    href="/profile"
+                    onClick={() => setSettingsOpen(false)}
+                    className="w-full py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-subtle)] hover:border-[#1677FF] text-xs font-semibold flex items-center justify-center gap-2 transition"
+                  >
+                    <User className="w-3.5 h-3.5 text-[#1677FF]" />
+                    My Profile &amp; Security
+                  </Link>
 
                   <button
                     type="button"
