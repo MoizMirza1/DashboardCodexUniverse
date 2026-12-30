@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: 'Codex Universe — Studio · Business OS · Community',
   description:
     'Build. Innovate. Connect. Unified platform for Codex Studio, Clothing & Fashion Business OS ERP, and Codex Community.',
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
