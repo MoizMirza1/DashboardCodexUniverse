@@ -53,12 +53,7 @@ export function DashboardShell({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  const portalLoginPath =
-    dashboard === 'super-admin'
-      ? '/super-admin/login'
-      : dashboard === 'erp'
-      ? '/erp/login'
-      : '/community/login';
+  const portalLoginPath = '/login';
 
   const initials = (user?.fullName || 'CU')
     .replace(/[^a-zA-Z0-9\s]/g, '')

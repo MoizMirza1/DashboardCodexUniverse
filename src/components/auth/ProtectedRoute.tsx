@@ -14,12 +14,7 @@ export function ProtectedRoute({ dashboard, children }: ProtectedRouteProps) {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
 
-  const portalLoginPath =
-    dashboard === 'super-admin'
-      ? '/super-admin/login'
-      : dashboard === 'erp'
-      ? '/erp/login'
-      : '/community/login';
+  const portalLoginPath = '/login';
 
   useEffect(() => {
     if (!loading && !user) {

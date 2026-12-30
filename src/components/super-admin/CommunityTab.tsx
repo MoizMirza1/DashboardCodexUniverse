@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
 
@@ -35,13 +34,15 @@ export function CommunityTab({ registrationMode, onRefresh }: CommunityTabProps)
             Access and govern the Codex Community dashboard directly as Super Admin.
           </p>
         </div>
-        <Link
-          href="/community"
+        <a
+          href={process.env.NEXT_PUBLIC_COMMUNITY_URL || 'http://localhost:3002'}
+          target="_blank"
+          rel="noreferrer"
           className="px-4 py-2.5 rounded-xl bg-[#1677FF] text-[#FEFEFE] hover:bg-[#0e63db] text-sm font-semibold inline-flex items-center gap-2 transition shadow-md shadow-[#1677FF]/25 shrink-0"
         >
           <span>Open Community</span>
           <ExternalLink className="w-4 h-4" />
-        </Link>
+        </a>
       </div>
 
       <div className="bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">

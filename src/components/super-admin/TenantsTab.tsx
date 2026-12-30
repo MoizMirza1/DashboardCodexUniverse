@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   Check,
   Copy,
@@ -319,12 +318,14 @@ export function TenantsTab({
                         >
                           {status === 'ACTIVE' ? 'Suspend' : 'Activate'}
                         </button>
-                        <Link
-                          href={`/erp?tenantId=${t.id}`}
+                        <a
+                          href={`${process.env.NEXT_PUBLIC_ERP_URL || 'http://localhost:3001'}?tenantId=${t.id}`}
+                          target="_blank"
+                          rel="noreferrer"
                           className="px-3 py-1.5 rounded-lg bg-[#1677FF] text-[#FEFEFE] hover:bg-[#0e63db] text-xs font-semibold inline-flex items-center gap-1 transition"
                         >
                           ERP <ExternalLink className="w-3 h-3" />
-                        </Link>
+                        </a>
                       </div>
                     </td>
                   </tr>
