@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, GraduationCap, Layers, LogIn, Menu, Shield, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -54,10 +54,25 @@ function parseColorLightness(bg: string): { isLight: boolean; alpha: number } | 
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loginMenuOpen, setLoginMenuOpen] = useState(false);
   const [isLogoOverLight, setIsLogoOverLight] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
+  const loginMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+
+  const erpLoginUrl = `${process.env.NEXT_PUBLIC_ERP_URL || "http://localhost:3001"}/login`;
+  const communityLoginUrl = `${process.env.NEXT_PUBLIC_COMMUNITY_URL || "http://localhost:3002"}/login`;
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (loginMenuRef.current && !loginMenuRef.current.contains(e.target as Node)) {
+        setLoginMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -159,7 +174,74 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="pointer-events-auto hidden lg:block">
+        <div className="pointer-events-auto hidden lg:flex items-center gap-2.5">
+          {/* Universal Portal Login Dropdown */}
+          <div className="relative" ref={loginMenuRef}>
+            <button
+              type="button"
+              onClick={() => setLoginMenuOpen((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-brand-black/60 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-brand-blue hover:bg-brand-black/80 transition cursor-pointer"
+            >
+              <LogIn className="h-4 w-4 text-brand-blue" />
+              <span>Login</span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${loginMenuOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            <AnimatePresence>
+              {loginMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute right-0 mt-2.5 w-64 rounded-2xl border border-white/15 bg-[#151513]/95 p-2 shadow-2xl backdrop-blur-xl"
+                >
+                  <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                    Select Portal
+                  </div>
+                  <a
+                    href={erpLoginUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setLoginMenuOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/[0.08] transition"
+                  >
+                    <Layers className="h-4 w-4 text-brand-blue shrink-0" />
+                    <div>
+                      <div className="text-sm font-semibold text-white">Business OS</div>
+                      <div className="text-[11px] text-white/55">Clothing &amp; Fashion ERP</div>
+                    </div>
+                  </a>
+                  <a
+                    href={communityLoginUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setLoginMenuOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/[0.08] transition"
+                  >
+                    <GraduationCap className="h-4 w-4 text-brand-blue shrink-0" />
+                    <div>
+                      <div className="text-sm font-semibold text-white">Community</div>
+                      <div className="text-[11px] text-white/55">Projects &amp; Impact Passport</div>
+                    </div>
+                  </a>
+                  <div className="my-1 border-t border-white/10" />
+                  <Link
+                    href="/login"
+                    onClick={() => setLoginMenuOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/[0.08] transition"
+                  >
+                    <Shield className="h-4 w-4 text-white/70 shrink-0" />
+                    <div>
+                      <div className="text-sm font-semibold text-white">Admin Portal</div>
+                      <div className="text-[11px] text-white/55">Codex Universe Team</div>
+                    </div>
+                  </Link>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           <PillButton href="/contact" variant="white" size="md">
             Start a Project
           </PillButton>
@@ -196,6 +278,36 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
+              <div className="mt-2 pt-3 border-t border-white/10 space-y-1.5">
+                <div className="px-3.5 text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                  Universal Login
+                </div>
+                <a
+                  href={erpLoginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:bg-white/[0.06]"
+                >
+                  <Layers className="h-4 w-4 text-brand-blue" /> Business OS Login
+                </a>
+                <a
+                  href={communityLoginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:bg-white/[0.06]"
+                >
+                  <GraduationCap className="h-4 w-4 text-brand-blue" /> Community Login
+                </a>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-white/85 hover:bg-white/[0.06]"
+                >
+                  <Shield className="h-4 w-4 text-white/70" /> Admin Login
+                </Link>
+              </div>
               <div className="pt-3" onClick={() => setMobileOpen(false)}>
                 <PillButton
                   href="/contact"

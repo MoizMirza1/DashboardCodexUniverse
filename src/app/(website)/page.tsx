@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { EcosystemPortalsSection } from "@/components/sections/EcosystemPortalsSection";
 
 const PossibilitiesSection = dynamic(() =>
   import("@/components/sections/PossibilitiesSection").then(
@@ -32,6 +33,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <EcosystemPortalsSection />
       <PossibilitiesSection />
       <ServicesSection />
       <ProcessSection />
