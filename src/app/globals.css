@@ -1,13 +1,27 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
-}
+/* ============================================================================
+   CODEX UNIVERSE BRAND & THEME TOKENS (WEBSITE + SUPER ADMIN DASHBOARD)
+   ============================================================================ */
 
-/* Signature Codex Universe Matte Black + Electric Blue Theme */
 :root,
 [data-theme="dark"] {
+  /* Public Agency Website Tokens */
+  --brand-black: #181815;
+  --brand-deep: #111110;
+  --brand-surface: #1d1d1a;
+  --brand-blue: #1677ff;
+  --brand-white: #fefefe;
+
+  --background: var(--brand-black);
+  --foreground: var(--brand-white);
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--brand-white);
+  --muted: #22221e;
+  --muted-foreground: #a3a39b;
+  --border: rgba(254, 254, 254, 0.1);
+
+  /* Super Admin Dashboard Matte Black Theme */
   --bg-main: #121210;
   --bg-sidebar: #161613;
   --bg-surface: #1c1c19;
@@ -21,7 +35,7 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-/* Signature Codex Universe Clean White + Electric Blue Theme */
+/* Super Admin Dashboard Clean White Theme */
 [data-theme="light"] {
   --bg-main: #f5f7fb;
   --bg-sidebar: #fefefe;
@@ -36,16 +50,67 @@
   --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 
+@theme inline {
+  --color-brand-black: var(--brand-black);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-white: var(--brand-white);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-clash-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+  max-width: 100%;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .font-mono {
   font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Signature hollow outlined display typography from Figma */
+.text-outline-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(254, 254, 254, 0.28);
+}
+
+.text-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1.6px rgba(24, 24, 21, 0.48);
+}
+
+@utility section-padding {
+  padding-block: 4.5rem;
+
+  @media (min-width: 768px) {
+    padding-block: 6.5rem;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
 }
 
 @keyframes fadeUp {

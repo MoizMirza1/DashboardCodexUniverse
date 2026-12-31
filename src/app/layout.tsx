@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { clashDisplay } from '@/app/fonts';
+import { SITE_CONFIG } from '@/constants/site';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -18,10 +20,15 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://codexuniverse.com';
+
 export const metadata: Metadata = {
-  title: 'Codex Universe — Studio · Business OS · Community',
-  description:
-    'Build. Innovate. Connect. Unified platform for Codex Studio, Clothing & Fashion Business OS ERP, and Codex Community.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description: SITE_CONFIG.description,
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
@@ -31,8 +38,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${jakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="antialiased bg-[var(--bg-main)] text-[var(--text-main)] min-h-screen font-sans">
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${jakarta.variable} ${jetbrainsMono.variable} ${clashDisplay.variable}`}
+    >
+      <body className="antialiased bg-[var(--bg-main)] text-[var(--text-main)] min-h-screen font-sans overflow-x-clip">
         <ThemeProvider>
           <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
