@@ -54,18 +54,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('codex_token', result.token);
     setUser(result.user);
 
-    // Cross-domain SSO handoff for separate Vercel frontends (*.vercel.app & custom domains)
+    // Cross-domain SSO handoff using URL hash fragment (#code=) so the single-use code is never logged by servers/referrers
     if (result.redirectTo === '/erp') {
       const erpBase = process.env.NEXT_PUBLIC_ERP_URL || 'http://localhost:3001';
       window.location.href = result.ssoCode
-        ? `${erpBase}/sso?code=${encodeURIComponent(result.ssoCode)}`
+        ? `${erpBase}/sso#code=${encodeURIComponent(result.ssoCode)}`
         : erpBase;
       return;
     }
     if (result.redirectTo === '/community') {
       const commBase = process.env.NEXT_PUBLIC_COMMUNITY_URL || 'http://localhost:3002';
       window.location.href = result.ssoCode
-        ? `${commBase}/sso?code=${encodeURIComponent(result.ssoCode)}`
+        ? `${commBase}/sso#code=${encodeURIComponent(result.ssoCode)}`
         : commBase;
       return;
     }
