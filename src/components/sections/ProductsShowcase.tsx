@@ -19,6 +19,8 @@ interface AgencyProduct {
   image: string;
   highlights: string[];
   stack: string[];
+  portalUrl?: string;
+  portalLabel?: string;
 }
 
 const CATEGORIES: ProductCategory[] = [
@@ -28,7 +30,46 @@ const CATEGORIES: ProductCategory[] = [
   "Starter Kits",
 ];
 
+const ERP_LOGIN_URL = `${process.env.NEXT_PUBLIC_ERP_URL || "http://localhost:3001"}/login`;
+const COMMUNITY_LOGIN_URL = `${process.env.NEXT_PUBLIC_COMMUNITY_URL || "http://localhost:3002"}/login`;
+
 const PRODUCTS: AgencyProduct[] = [
+  {
+    id: "codex-business-os",
+    name: "Codex Business OS",
+    tagline: "Multi-Tenant Clothing & Fashion ERP Platform",
+    category: "SaaS Platforms",
+    status: "Live",
+    description:
+      "All-in-one subscription ERP built specifically for clothing & fashion brands — manage products, size/color variants, inventory, orders, production, courier & COD reconciliation.",
+    image: "/images/projects/project-3-dashboard.png",
+    highlights: [
+      "14 specialized clothing & fashion ERP modules",
+      "Strict multi-tenant isolation & staff RBAC",
+      "Courier tracking, COD settlement & net profit ledger",
+    ],
+    stack: ["Next.js", "PostgreSQL", "Redis", "SaaS"],
+    portalUrl: ERP_LOGIN_URL,
+    portalLabel: "Business Login",
+  },
+  {
+    id: "codex-community",
+    name: "Codex Community",
+    tagline: "Supervised Real-World Projects & Impact Passport",
+    category: "SaaS Platforms",
+    status: "Beta",
+    description:
+      "Bridge the gap between learning skills and shipping real work with mentored studio projects, peer reviews, and a verified Impact Passport.",
+    image: "/images/projects/project-2-enterprise.png",
+    highlights: [
+      "Verified Impact Passport beyond a standard CV",
+      "Supervised team sprints & senior code reviews",
+      "Practical learning tracks & leaderboards",
+    ],
+    stack: ["Next.js", "TypeScript", "Impact Passport"],
+    portalUrl: COMMUNITY_LOGIN_URL,
+    portalLabel: "Member Login",
+  },
   {
     id: "codexflow-ai",
     name: "CodexFlow AI",
@@ -317,12 +358,12 @@ export function ProductsShowcase() {
                     </div>
 
                     <a
-                      href={demoUrl}
+                      href={product.portalUrl || demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors hover:text-brand-blue sm:text-sm"
                     >
-                      <span>Get Access</span>
+                      <span>{product.portalLabel || "Get Access"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
