@@ -52,6 +52,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     localStorage.setItem('codex_token', result.token);
     setUser(result.user);
+
+    // Universal auto-routing to the user's dedicated frontend app
+    if (result.redirectTo === '/erp') {
+      window.location.href = process.env.NEXT_PUBLIC_ERP_URL || 'http://localhost:3001';
+      return;
+    }
+    if (result.redirectTo === '/community') {
+      window.location.href = process.env.NEXT_PUBLIC_COMMUNITY_URL || 'http://localhost:3002';
+      return;
+    }
+
     router.push(result.redirectTo);
   };
 
