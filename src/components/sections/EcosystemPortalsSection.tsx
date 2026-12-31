@@ -5,9 +5,6 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Briefcase, GraduationCap, Layers } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
-const ERP_LOGIN_URL = `${process.env.NEXT_PUBLIC_ERP_URL || "http://localhost:3001"}/login`;
-const COMMUNITY_LOGIN_URL = `${process.env.NEXT_PUBLIC_COMMUNITY_URL || "http://localhost:3002"}/login`;
-
 const PORTAL_CARDS = [
   {
     id: "studio",
@@ -15,9 +12,6 @@ const PORTAL_CARDS = [
     title: "Codex Studio",
     description:
       "Bespoke web applications, mobile apps, high-converting brand websites, UI/UX design systems, and AI workflow automation.",
-    ctaLabel: "Start a Project",
-    href: "/contact",
-    external: false,
     featured: false,
     icon: Briefcase,
   },
@@ -27,9 +21,6 @@ const PORTAL_CARDS = [
     title: "Codex Business OS",
     description:
       "Multi-tenant Clothing & Fashion ERP — manage products, size/color variants, stock, orders, production, courier & COD reconciliation.",
-    ctaLabel: "Business Login",
-    href: ERP_LOGIN_URL,
-    external: true,
     featured: true,
     icon: Layers,
   },
@@ -39,9 +30,6 @@ const PORTAL_CARDS = [
     title: "Codex Community",
     description:
       "Hands-on supervised real-world projects, senior mentorship, and verified Impact Passports for emerging developers and designers.",
-    ctaLabel: "Member Login",
-    href: COMMUNITY_LOGIN_URL,
-    external: true,
     featured: false,
     icon: GraduationCap,
   },
@@ -59,7 +47,7 @@ export function EcosystemPortalsSection() {
             Built to Build, Scale &amp; Connect.
           </h2>
           <p className="text-sm sm:text-base text-white/65">
-            Explore our core platforms or jump straight into your workspace portal.
+            One account, seamless access across our entire platform.
           </p>
         </div>
 
@@ -99,29 +87,17 @@ export function EcosystemPortalsSection() {
                 </div>
 
                 <div className="mt-8 pt-5 border-t border-white/10">
-                  {card.external ? (
-                    <a
-                      href={card.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex w-full items-center justify-between rounded-full px-5 py-3 text-sm font-semibold transition-all ${
-                        card.featured
-                          ? "bg-brand-blue text-white hover:bg-[#0e63db] shadow-md shadow-brand-blue/30"
-                          : "border border-white/15 bg-white/[0.04] text-white hover:border-brand-blue hover:bg-brand-blue/15"
-                      }`}
-                    >
-                      <span>{card.ctaLabel}</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={card.href}
-                      className="inline-flex w-full items-center justify-between rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white hover:border-brand-blue hover:bg-brand-blue/15 transition-all"
-                    >
-                      <span>{card.ctaLabel}</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  )}
+                  <Link
+                    href="/login"
+                    className={`inline-flex w-full items-center justify-between rounded-full px-5 py-3 text-sm font-semibold transition-all ${
+                      card.featured
+                        ? "bg-brand-blue text-white hover:bg-[#0e63db] shadow-md shadow-brand-blue/30"
+                        : "border border-white/15 bg-white/[0.04] text-white hover:border-brand-blue hover:bg-brand-blue/15"
+                    }`}
+                  >
+                    <span>Login</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
                 </div>
               </motion.div>
             );

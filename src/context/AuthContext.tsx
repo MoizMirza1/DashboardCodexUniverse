@@ -43,6 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string, portal?: AuthPortal) => {
     const result = await apiRequest<{
       token: string;
+      ssoCode?: string | null;
       redirectTo: string;
       user: AuthUser;
     }>('/auth/login', {
@@ -53,13 +54,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('codex_token', result.token);
     setUser(result.user);
 
-    // Universal auto-routing to the user's dedicated frontend app
+    // Cross-domain SSO handoff for separate Vercel frontends (*.vercel.app & custom domains)
     if (result.redirectTo === '/erp') {
-      window.location.href = process.env.NEXT_PUBLIC_ERP_URL || 'http://localhost:3001';
+      const erpBase = process.env.NEXT_PUBLIC_ERP_URL || 'http://localhost:3001';
+      window.location.href = result.ssoCode
+        ? `${erpBase}/sso?code=${encodeURIComponent(result.ssoCode)}`
+        : erpBase;
       return;
     }
     if (result.redirectTo === '/community') {
-      window.location.href = process.env.NEXT_PUBLIC_COMMUNITY_URL || 'http://localhost:3002';
+      const commBase = process.env.NEXT_PUBLIC_COMMUNITY_URL || 'http://localhost:3002';
+      window.location.href = result.ssoCode
+        ? `${commBase}/sso?code=${encodeURIComponent(result.ssoCode)}`
+        : commBase;
       return;
     }
 
